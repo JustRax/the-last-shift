@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 
+import { useHydrated } from "@/hooks/useHydrated";
 import { useGameStore } from "@/store/gameStore";
 import { MenuButton } from "../MenuButton";
 import { Terminal } from "./Terminal";
@@ -44,7 +45,8 @@ export function MainMenu() {
 
   const [showNewGameConfirm, setShowNewGameConfirm] = useState(false);
   const [time, setTime] = useState("11:47 PM");
-  const [year, setYear] = useState<number | null>(null);
+  const hydrated = useHydrated();
+  const year = hydrated ? new Date().getFullYear() : null;
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -54,9 +56,6 @@ export function MainMenu() {
     return () => window.clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
 
   function handleNewGame() {
     if (hasSave) {
@@ -211,6 +210,10 @@ export function MainMenu() {
                     Continue
                   </MenuButton>
                 )}
+
+                <MenuButton onClick={() => router.push("/endings")}>
+                  Endings
+                </MenuButton>
 
                 <MenuButton onClick={() => router.push("/settings")}>
                   Settings
@@ -739,8 +742,7 @@ export function MainMenu() {
 
           <div className="border-t border-[var(--ui-border)] pt-6">
             <p className="font-mono text-[8px] uppercase tracking-[0.25em] text-[var(--ui-text-faint)]">
-              © {year ?? new Date().getFullYear()} Marjo Catibod. All Rights
-              Reserved.
+              © {year ? `${year} ` : ""}Marjo Catibod. All Rights Reserved.
             </p>
             <p className="mt-2 font-mono text-[8px] uppercase tracking-[0.25em] text-[var(--ui-text-faint)]">
               Unauthorized use, reproduction, or distribution of this content is

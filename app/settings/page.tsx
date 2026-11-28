@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-import { ThemeToggle } from "@/components/menu/settings/ThemeToggle";
+import { SettingsPanel } from "@/components/menu/settings/SettingsPanel";
 import { MenuButton } from "@/components/MenuButton";
 
 export default function SettingsPage() {
@@ -22,23 +22,19 @@ export default function SettingsPage() {
         <div className="mx-auto w-full max-w-2xl">
           {/* Header */}
 
-          <header className="mb-12">
-            <p className="font-mono text-[9px] uppercase tracking-[0.4em] text-white/30">
+          <header className="mb-10">
+            <p className="font-mono text-[9px] uppercase tracking-[0.4em] text-[var(--ui-text-subtle)]">
               SYSTEM // SETTINGS
             </p>
 
-            <h1 className="mt-3 font-mono text-3xl uppercase tracking-[0.15em] text-white sm:text-5xl">
+            <h1 className="mt-3 font-mono text-3xl uppercase tracking-[0.15em] text-[var(--ui-text)] sm:text-5xl">
               Settings
             </h1>
 
-            <div className="mt-5 h-px w-16 bg-white/20" />
+            <div className="mt-5 h-px w-16 bg-[var(--ui-border-strong)]" />
           </header>
 
-          {/* Appearance */}
-
-          <section className="border border-white/10 bg-black/30 p-5 sm:p-8">
-            <ThemeToggle />
-          </section>
+          <SettingsPanel />
 
           {/* Back */}
 
