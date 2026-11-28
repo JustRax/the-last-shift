@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 
-import { useGameStore, type GameSettings } from "@/store/gameStore";
+import { useGameStore } from "@/store/gameStore";
 import { ThemeToggle } from "./ThemeToggle";
 
+type AccessibilityKey = "reduceFlashing" | "reduceShake" | "reduceMotion";
+
 const accessibilityOptions: Array<{
-  key: keyof GameSettings;
+  key: AccessibilityKey;
   label: string;
   description: string;
 }> = [
@@ -42,6 +44,89 @@ export function SettingsPanel() {
     <div className="space-y-4">
       <section className="border border-[var(--ui-border)] bg-[var(--ui-panel)] p-5 sm:p-6">
         <ThemeToggle />
+      </section>
+
+      <section className="border border-[var(--ui-border)] bg-[var(--ui-panel)] p-5 sm:p-6">
+        <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-[var(--ui-text-subtle)]">
+          Audio
+        </p>
+
+        <p className="mt-2 font-mono text-[10px] leading-5 text-[var(--ui-text-muted)]">
+          Ambience and interface feedback. Audio only starts once you
+          interact with the game.
+        </p>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={settings.audioEnabled}
+          onClick={() =>
+            updateSettings({ audioEnabled: !settings.audioEnabled })
+          }
+          className={[
+            "mt-5 flex w-full items-start justify-between gap-4 border px-4 py-4 text-left transition-colors",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-border-strong)]",
+            settings.audioEnabled
+              ? "border-[var(--ui-border-strong)] bg-[var(--ui-accent-soft)]"
+              : "border-[var(--ui-border)] bg-[var(--ui-surface)] hover:border-[var(--ui-border-strong)]",
+          ].join(" ")}
+        >
+          <span className="flex-1">
+            <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ui-text-muted)]">
+              Sound
+            </span>
+
+            <span className="mt-1 block font-mono text-[10px] leading-5 text-[var(--ui-text-subtle)]">
+              Ambient loops, clicks and scare stingers.
+            </span>
+          </span>
+
+          <span
+            className={[
+              "mt-1 flex h-5 w-9 shrink-0 items-center border px-0.5 transition-colors",
+              settings.audioEnabled
+                ? "border-[var(--ui-border-strong)] bg-[var(--ui-accent-soft)]"
+                : "border-[var(--ui-border)]",
+            ].join(" ")}
+          >
+            <span
+              className={[
+                "h-3 w-3 transition-transform",
+                settings.audioEnabled
+                  ? "translate-x-4 bg-[var(--ui-text-muted)]"
+                  : "translate-x-0 bg-[var(--ui-text-faint)]",
+              ].join(" ")}
+            />
+          </span>
+        </button>
+
+        <label className="mt-5 block">
+          <span className="flex items-baseline justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ui-text-muted)]">
+            <span>Volume</span>
+            <span className="text-[var(--ui-text-subtle)]">
+              {settings.audioVolume}%
+            </span>
+          </span>
+
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={5}
+            value={settings.audioVolume}
+            disabled={!settings.audioEnabled}
+            onChange={(event) =>
+              updateSettings({ audioVolume: Number(event.target.value) })
+            }
+            aria-label="Master volume"
+            className="mt-3 h-6 w-full cursor-pointer accent-[var(--ui-text-muted)] disabled:cursor-not-allowed disabled:opacity-40"
+          />
+        </label>
+
+        <p className="mt-3 font-mono text-[10px] leading-5 text-[var(--ui-text-subtle)]">
+          Scare audio is softened while Reduce flashing or Reduce motion
+          is enabled.
+        </p>
       </section>
 
       <section className="border border-[var(--ui-border)] bg-[var(--ui-panel)] p-5 sm:p-6">

@@ -1,5 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
+
+import { getSceneArt } from "@/data/assets";
 import type { SceneBackground } from "@/types/game";
 
 interface SceneTheme {
@@ -57,6 +61,13 @@ export function SceneBackdrop({
 }: SceneBackdropProps) {
   const theme = sceneThemes[background];
   const darkness = 0.35 + horrorLevel * 0.12;
+  const artSrc = getSceneArt(background, horrorLevel);
+
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  const artLoaded = loadedSrc === artSrc;
+  const artFailed = failedSrc === artSrc;
 
   return (
     <div
@@ -66,12 +77,49 @@ export function SceneBackdrop({
         background: `linear-gradient(180deg, ${theme.wall}, ${theme.floor})`,
       }}
     >
+      {/* Scene art from public/assets. Missing files leave the CSS scene visible. */}
+      {!artFailed && (
+        <Image
+          key={artSrc}
+          src={artSrc}
+          alt=""
+          fill
+          unoptimized
+          sizes="100vw"
+          onLoad={() => setLoadedSrc(artSrc)}
+          onError={() => setFailedSrc(artSrc)}
+          className="object-cover"
+          style={{ imageRendering: "pixelated" }}
+        />
+      )}
+
+      {!artLoaded && <CssScene background={background} theme={theme} />}
+
+      {/* Vignette + darkness */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,${darkness}) 100%)`,
+        }}
+      />
+    </div>
+  );
+}
+
+function CssScene({
+  background,
+  theme,
+}: {
+  background: SceneBackground;
+  theme: SceneTheme;
+}) {
+  return (
+    <>
       {/* Ceiling pool of light */}
       <div
         className="absolute inset-x-0 top-0 h-2/3"
         style={{
           background: `radial-gradient(ellipse at 50% 0%, ${theme.glow}, transparent 65%)`,
-          opacity: Math.max(0.35, 1 - horrorLevel * 0.14),
         }}
       />
 
@@ -199,8 +247,7 @@ export function SceneBackdrop({
           <div
             className="absolute left-1/2 top-[16%] h-[64%] w-[26%] max-w-xs -translate-x-1/2 border border-[#52201d]"
             style={{
-              background:
-                "linear-gradient(180deg, #3a1512, #1c0908)",
+              background: "linear-gradient(180deg, #3a1512, #1c0908)",
               boxShadow: "0 0 120px rgba(150, 45, 38, 0.35)",
             }}
           >
@@ -221,14 +268,6 @@ export function SceneBackdrop({
           ))}
         </>
       )}
-
-      {/* Vignette + darkness */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,${darkness}) 100%)`,
-        }}
-      />
-    </div>
+    </>
   );
 }

@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { audioAssets } from "@/data/assets";
 import { getChoiceState } from "@/engine/conditions";
+import { useSceneAmbience } from "@/hooks/useAudio";
 import { useHydrated } from "@/hooks/useHydrated";
 import { getScenario } from "@/engine/scenarios";
+import { playSfx } from "@/lib/audio";
 import { useGameStore } from "@/store/gameStore";
 import { ChoiceList } from "./ChoiceList";
 import { DialoguePanel } from "./DialoguePanel";
@@ -31,6 +34,12 @@ export function GameScreen() {
 
   const scenario = getScenario(state.currentScenarioId);
 
+  useSceneAmbience(
+    scenario && !state.endingId
+      ? audioAssets.ambience(scenario.background)
+      : null,
+  );
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -43,6 +52,7 @@ export function GameScreen() {
       if (state.dialogue.length > 0) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
+          playSfx(audioAssets.ui.advance, state.settings);
           state.advanceDialogue();
         }
         return;
@@ -59,6 +69,7 @@ export function GameScreen() {
       const target = visible[index - 1];
 
       if (target && getChoiceState(state, target) === "available") {
+        playSfx(audioAssets.ui.click, state.settings);
         state.choose(target.id);
       }
     }
@@ -129,7 +140,10 @@ export function GameScreen() {
           stats={state.stats}
           clueCount={state.clues.length}
           horrorLevel={state.horrorLevel}
-          onOpenEvidence={() => setEvidenceOpen(true)}
+          onOpenEvidence={() => {
+            playSfx(audioAssets.ui.click, state.settings);
+            setEvidenceOpen(true);
+          }}
           onExit={() => router.push("/")}
         />
 
@@ -148,22 +162,29 @@ export function GameScreen() {
                 line={currentLine}
                 index={state.dialogueIndex}
                 total={state.dialogue.length}
-                onAdvance={() => state.advanceDialogue()}
+                onAdvance={() => {
+                  playSfx(audioAssets.ui.advance, state.settings);
+                  state.advanceDialogue();
+                }}
               />
             ) : (
               <>
                 <InvestigationPanel
                   scenario={scenario}
                   state={state}
-                  onInvestigate={(interactionId) =>
-                    state.investigate(interactionId)
-                  }
+                  onInvestigate={(interactionId) => {
+                    playSfx(audioAssets.ui.click, state.settings);
+                    state.investigate(interactionId);
+                  }}
                 />
 
                 <ChoiceList
                   scenario={scenario}
                   state={state}
-                  onChoose={(choiceId) => state.choose(choiceId)}
+                  onChoose={(choiceId) => {
+                    playSfx(audioAssets.ui.click, state.settings);
+                    state.choose(choiceId);
+                  }}
                 />
               </>
             )}

@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 
+import { getPortraitSrc } from "@/data/assets";
 import type { DialogueLine } from "@/types/game";
 
 const variantClass: Record<string, string> = {
@@ -27,6 +30,10 @@ export function DialoguePanel({
   total,
   onAdvance,
 }: DialoguePanelProps) {
+  const portraitSrc = getPortraitSrc(line);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const showPortrait = Boolean(portraitSrc) && failedSrc !== portraitSrc;
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
@@ -40,18 +47,35 @@ export function DialoguePanel({
         </p>
       </div>
 
-      <motion.p
-        key={`${index}-${line.text.slice(0, 12)}`}
-        initial={{ opacity: 0, y: 4 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className={[
-          "min-h-[74px] whitespace-pre-line font-mono text-sm leading-7 sm:text-base sm:leading-8",
-          variantClass[line.variant ?? "narration"],
-        ].join(" ")}
-      >
-        {line.text}
-      </motion.p>
+      <div className="flex items-start gap-4 sm:gap-6">
+        {showPortrait && portraitSrc && (
+          <div className="relative h-24 w-[72px] shrink-0 overflow-hidden border border-[var(--ui-border)] bg-[var(--ui-panel)] sm:h-36 sm:w-28">
+            <Image
+              src={portraitSrc}
+              alt=""
+              fill
+              unoptimized
+              sizes="(min-width: 640px) 112px, 72px"
+              onError={() => setFailedSrc(portraitSrc)}
+              className="object-cover"
+              style={{ imageRendering: "pixelated" }}
+            />
+          </div>
+        )}
+
+        <motion.p
+          key={`${index}-${line.text.slice(0, 12)}`}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className={[
+            "min-h-[74px] flex-1 whitespace-pre-line font-mono text-sm leading-7 sm:text-base sm:leading-8",
+            variantClass[line.variant ?? "narration"],
+          ].join(" ")}
+        >
+          {line.text}
+        </motion.p>
+      </div>
 
       <div className="flex items-center justify-between gap-4">
         <p className="hidden font-mono text-[9px] uppercase tracking-[0.25em] text-[var(--ui-text-faint)] sm:block">

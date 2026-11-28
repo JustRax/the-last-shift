@@ -18,6 +18,9 @@ export interface GameSettings {
   reduceFlashing: boolean;
   reduceShake: boolean;
   reduceMotion: boolean;
+  audioEnabled: boolean;
+  /** Master volume, 0–100. */
+  audioVolume: number;
 }
 
 export interface GameState {
@@ -70,6 +73,8 @@ const initialSettings: GameSettings = {
   reduceFlashing: false,
   reduceShake: false,
   reduceMotion: false,
+  audioEnabled: true,
+  audioVolume: 70,
 };
 
 const initialProgress = {
@@ -312,6 +317,18 @@ export const useGameStore = create<GameState>()(
     {
       name: "the-last-shift-save",
       version: 1,
+      /* Settings and stats gained new fields over time, so older saves
+         are merged over the defaults instead of replacing them. */
+      merge: (persistedState, currentState) => {
+        const persisted = (persistedState ?? {}) as Partial<GameState>;
+
+        return {
+          ...currentState,
+          ...persisted,
+          stats: { ...initialStats, ...(persisted.stats ?? {}) },
+          settings: { ...initialSettings, ...(persisted.settings ?? {}) },
+        };
+      },
       partialize: (state) => ({
         currentScenarioId: state.currentScenarioId,
         currentChapter: state.currentChapter,

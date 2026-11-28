@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { getJumpscare } from "@/data/jumpscares";
+import { playJumpscareSound } from "@/lib/audio";
 import type { GameSettings } from "@/store/gameStore";
 
 interface JumpscareOverlayProps {
@@ -26,6 +27,10 @@ export function JumpscareOverlay({
     const timer = window.setTimeout(() => setArmed(true), 900);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    playJumpscareSound(jumpscareId, settings);
+  }, [jumpscareId, settings]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

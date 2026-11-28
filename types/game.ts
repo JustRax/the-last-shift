@@ -42,6 +42,11 @@ export interface DialogueLine {
   speaker?: string;
   text: string;
   variant?: DialogueVariant;
+  /**
+   * Portrait file name (`"observer"`) or path (`"/assets/portraits/x.png"`).
+   * Defaults to the portrait mapped from `variant` / `speaker`.
+   */
+  portrait?: string;
 }
 
 export interface GameEffects {
