@@ -47,10 +47,14 @@ export function ArtSlot({
       {!showImage && (
         <span
           aria-hidden="true"
-          className="flex max-w-full flex-col items-center gap-0.5 px-1 text-center font-mono text-[6px] leading-[9px] tracking-[0.14em] text-[var(--ui-text-faint)]"
+          className="flex max-w-full flex-col items-center gap-0.5 px-1 text-center font-mono text-[7px] leading-[10px] tracking-[0.1em] text-[var(--ui-text-faint)]"
         >
           <span className="uppercase tracking-[0.18em]">{label}</span>
-          {file ? <span className="break-all">{file}</span> : null}
+          {file ? (
+            <span className="mt-0.5 break-words text-[var(--ui-text-subtle)] normal-case">
+              {file}
+            </span>
+          ) : null}
         </span>
       )}
 

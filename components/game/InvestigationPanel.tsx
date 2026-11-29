@@ -57,9 +57,10 @@ export function InvestigationPanel({
             >
               <ArtSlot
                 src={art.src}
+                file={art.file}
                 title={`Add public${art.src}`}
-                sizes="28px"
-                className="h-6 w-6"
+                sizes="80px"
+                className="h-10 w-20"
               />
 
               <span className="text-[var(--ui-text-faint)]">

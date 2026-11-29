@@ -106,9 +106,10 @@ function ChoiceRow({
 
       <ArtSlot
         src={art.src}
+        file={art.file}
         title={`Add public${art.src}`}
-        sizes="48px"
-        className="h-10 w-10 sm:h-12 sm:w-12"
+        sizes="80px"
+        className="h-11 w-16 sm:h-12 sm:w-20"
       />
 
       <span className="flex-1">
