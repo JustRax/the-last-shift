@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 
 import { clues } from "@/data/clues";
+import { getEvidenceArt } from "@/data/assets";
 import type { ClueCategory } from "@/types/game";
+import { ArtSlot } from "./ArtSlot";
 
 const categoryOrder: Array<{
   key: ClueCategory;
@@ -100,26 +102,41 @@ export function EvidencePanel({
                   </p>
 
                   <div className="mt-3 space-y-3">
-                    {items.map((clue) => (
-                      <article
-                        key={clue.id}
-                        className="border border-[var(--ui-border)] bg-[var(--ui-panel)] p-4"
-                      >
-                        <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ui-text-muted)]">
-                            {clue.title}
-                          </h3>
+                    {items.map((clue) => {
+                      const art = getEvidenceArt(clue);
 
-                          <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.2em] text-[var(--ui-text-faint)]">
-                            {clue.source}
-                          </span>
-                        </div>
+                      return (
+                        <article
+                          key={clue.id}
+                          className="flex gap-4 border border-[var(--ui-border)] bg-[var(--ui-panel)] p-4"
+                        >
+                          <ArtSlot
+                            src={art.src}
+                            label="EVIDENCE"
+                            file={art.file}
+                            title={`Add public${art.src}`}
+                            sizes="80px"
+                            className="h-20 w-20"
+                          />
 
-                        <p className="mt-2 font-mono text-[11px] leading-6 text-[var(--ui-text-subtle)]">
-                          {clue.summary}
-                        </p>
-                      </article>
-                    ))}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ui-text-muted)]">
+                                {clue.title}
+                              </h3>
+
+                              <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.2em] text-[var(--ui-text-faint)]">
+                                {clue.source}
+                              </span>
+                            </div>
+
+                            <p className="mt-2 font-mono text-[11px] leading-6 text-[var(--ui-text-subtle)]">
+                              {clue.summary}
+                            </p>
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 </section>
               );

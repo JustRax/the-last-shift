@@ -1,8 +1,10 @@
 "use client";
 
+import { getInteractionArt } from "@/data/assets";
 import { getAvailableInteractions, meetsConditions } from "@/engine/conditions";
 import type { GameState } from "@/store/gameStore";
 import type { Scenario } from "@/types/game";
+import { ArtSlot } from "./ArtSlot";
 
 interface InvestigationPanelProps {
   scenario: Scenario;
@@ -34,6 +36,7 @@ export function InvestigationPanel({
           const usable = available.some(
             (candidate) => candidate.id === interaction.id,
           );
+          const art = getInteractionArt(interaction);
 
           return (
             <button
@@ -43,7 +46,7 @@ export function InvestigationPanel({
               onClick={() => onInvestigate(interaction.id)}
               title={interaction.description}
               className={[
-                "min-h-10 border px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.18em] transition-colors",
+                "flex min-h-10 items-center gap-2 border px-2 py-2 text-left font-mono text-[10px] uppercase tracking-[0.18em] transition-colors sm:px-3",
                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-border-strong)]",
                 used
                   ? "border-transparent bg-transparent text-[var(--ui-text-faint)]"
@@ -52,6 +55,13 @@ export function InvestigationPanel({
                     : "border-[var(--ui-border)] bg-[var(--ui-surface)] text-[var(--ui-text-muted)] hover:border-[var(--ui-border-strong)] hover:bg-[var(--ui-panel-hover)] hover:text-[var(--ui-text)]",
               ].join(" ")}
             >
+              <ArtSlot
+                src={art.src}
+                title={`Add public${art.src}`}
+                sizes="28px"
+                className="h-6 w-6"
+              />
+
               <span className="text-[var(--ui-text-faint)]">
                 {used ? "✓" : ">"}{" "}
               </span>

@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import { motion } from "motion/react";
 
-import { getPortraitSrc } from "@/data/assets";
+import {
+  ASSET_ROOT,
+  artDirs,
+  getPortraitFile,
+  getPortraitSrc,
+} from "@/data/assets";
 import type { DialogueLine } from "@/types/game";
+import { ArtSlot } from "./ArtSlot";
 
 const variantClass: Record<string, string> = {
   narration: "text-[var(--ui-text-muted)]",
@@ -54,8 +58,7 @@ export function DialoguePanel({
   onAdvance,
 }: DialoguePanelProps) {
   const portraitSrc = getPortraitSrc(line);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const showPortrait = Boolean(portraitSrc) && failedSrc !== portraitSrc;
+  const portraitFile = getPortraitFile(line);
 
   return (
     <div className="flex flex-col gap-5">
@@ -71,20 +74,14 @@ export function DialoguePanel({
       </div>
 
       <div className="flex items-start gap-4 sm:gap-6">
-        {showPortrait && portraitSrc && (
-          <div className="relative h-24 w-[72px] shrink-0 overflow-hidden border border-[var(--ui-border)] bg-[var(--ui-panel)] sm:h-36 sm:w-28">
-            <Image
-              src={portraitSrc}
-              alt=""
-              fill
-              unoptimized
-              sizes="(min-width: 640px) 112px, 72px"
-              onError={() => setFailedSrc(portraitSrc)}
-              className="object-cover"
-              style={{ imageRendering: "pixelated" }}
-            />
-          </div>
-        )}
+        <ArtSlot
+          src={portraitSrc}
+          label="PORTRAIT"
+          file={portraitFile}
+          title={`Add public${ASSET_ROOT}/${artDirs.portrait}/${portraitFile}`}
+          sizes="(min-width: 640px) 112px, 72px"
+          className="h-24 w-[72px] sm:h-36 sm:w-28"
+        />
 
         <motion.p
           key={`${index}-${line.text.slice(0, 12)}`}

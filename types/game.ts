@@ -61,6 +61,8 @@ export interface GameEffects {
 export interface Choice {
   id: string;
   text: string;
+  /** Thumbnail file name or path; defaults to `assets/decisions/<id>.png`. */
+  image?: string;
   conditions?: Condition[];
   /** Hide instead of showing the choice as locked. */
   hideWhenLocked?: boolean;
@@ -81,6 +83,8 @@ export type InteractionResult =
 export interface Interaction {
   id: string;
   label: string;
+  /** Thumbnail file name or path; defaults to `assets/interactions/<id>.png`. */
+  image?: string;
   description?: string;
   conditions?: Condition[];
   /** Investigation note shown when the object has been used. */
@@ -115,6 +119,8 @@ export type ClueCategory = "document" | "visual" | "audio" | "physical";
 export interface Clue {
   id: string;
   title: string;
+  /** Thumbnail file name or path; defaults to `assets/evidence/<id>.png`. */
+  image?: string;
   category: ClueCategory;
   source: string;
   summary: string;

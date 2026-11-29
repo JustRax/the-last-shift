@@ -11,7 +11,13 @@
    for the full list of expected file names.
    ========================================================= */
 
-import type { DialogueLine, SceneBackground } from "@/types/game";
+import type {
+  Choice,
+  Clue,
+  DialogueLine,
+  Interaction,
+  SceneBackground,
+} from "@/types/game";
 
 export const ASSET_ROOT = "/assets";
 
@@ -96,6 +102,9 @@ export const portraitFiles: Record<string, string> = {
   corrupt: "corrupt",
 
   /* Speakers */
+  you: "you",
+  player: "you",
+  me: "you",
   terminal: "terminal",
   keypad: "keypad",
   note: "note",
@@ -110,6 +119,40 @@ export const portraitFiles: Record<string, string> = {
   "#428": "employee-428",
   "previous #427": "previous-427",
 };
+
+const slug = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const withPng = (file: string) =>
+  /\.(png|jpe?g|webp)$/i.test(file) ? file : `${file}.png`;
+
+const fileName = (path: string) => path.split("/").pop() ?? path;
+
+/**
+ * The portrait file a line looks for, whether or not the file exists yet.
+ * Used to label the empty portrait slot in the dialogue panel.
+ */
+export function getPortraitFile(line: DialogueLine): string {
+  if (line.portrait) {
+    return line.portrait.startsWith("/")
+      ? fileName(line.portrait)
+      : withPng(line.portrait);
+  }
+
+  const keys = [line.variant, line.speaker?.toLowerCase()].filter(
+    (key): key is string => Boolean(key),
+  );
+
+  for (const key of keys) {
+    const file = portraitFiles[key];
+    if (file) return `${file}.png`;
+  }
+
+  return `${slug(keys[0] ?? "narration")}.png`;
+}
 
 /**
  * Resolve the portrait for a dialogue line.
@@ -135,6 +178,60 @@ export function getPortraitSrc(line: DialogueLine): string | null {
   }
 
   return null;
+}
+
+/* =========================================================
+   Evidence, decisions and investigation art
+
+   Every card shows its art slot even before the file exists, so the
+   layout is final and dropping the file in is all that is needed.
+   ========================================================= */
+
+export interface ArtRef {
+  src: string;
+  file: string;
+}
+
+const artPath = (dir: string, file: string) => `${ASSET_ROOT}/${dir}/${file}`;
+
+export const artDirs = {
+  portrait: "portraits",
+  evidence: "evidence",
+  decisions: "decisions",
+  interactions: "interactions",
+  scenes: "scenes",
+} as const;
+
+function artRef(
+  dir: string,
+  custom: string | undefined,
+  defaultFile: string,
+): ArtRef {
+  if (custom) {
+    if (custom.startsWith("/")) {
+      return { src: custom, file: fileName(custom) };
+    }
+
+    const file = withPng(custom);
+    return { src: artPath(dir, file), file };
+  }
+
+  return { src: artPath(dir, defaultFile), file: defaultFile };
+}
+
+/** Evidence card art: `assets/evidence/<clue id>.png` by default. */
+export function getEvidenceArt(clue: Clue): ArtRef {
+  return artRef("evidence", clue.image, withPng(clue.id));
+}
+
+/** Decision thumbnail: `assets/decisions/<choice id>.png` by default. */
+export function getChoiceArt(choice: Choice): ArtRef {
+  return artRef("decisions", choice.image, withPng(choice.id));
+}
+
+/** Investigation chip thumbnail: `assets/interactions/<id>.png` by default. */
+export function getInteractionArt(interaction: Interaction): ArtRef {
+  return artRef("interactions", interaction.image, withPng(interaction.id));
 }
 
 /* =========================================================

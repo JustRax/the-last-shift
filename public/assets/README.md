@@ -10,11 +10,18 @@ All paths are declared in [`data/assets.ts`](../../data/assets.ts).
 public/assets/
 ├── scenes/
 ├── portraits/
+├── evidence/
+├── decisions/
+├── interactions/
 └── audio/
     ├── ambient/
     ├── sfx/
     └── jumpscares/
 ```
+
+Missing files are never invisible: the game draws a dashed placeholder
+frame that names the file it is waiting for, on phone and desktop alike.
+So the layout you see now is the layout you get once the art lands.
 
 ## Scenes
 
@@ -39,7 +46,8 @@ the image is cropped to fit.
 
 | Speaker / variant        | File                         |
 | ------------------------ | ---------------------------- |
-| Narration                | `narration.png`              |
+| Narration (the narrator) | `narration.png`              |
+| Player (`YOU`)           | `you.png`                    |
 | System messages          | `system.png`                 |
 | Terminal                 | `terminal.png`               |
 | Keypad                   | `keypad.png`                 |
@@ -67,6 +75,26 @@ A dialogue line can also point at its own portrait in scenario data:
 ```
 
 New speakers can be mapped in `portraitFiles` inside `data/assets.ts`.
+`you`, `player` and `me` already point at `you.png` and the `428` variant
+at `employee-428.png`.
+
+## Evidence, decisions and investigation art
+
+Every evidence card, decision row and investigation chip reserves a
+thumbnail. The file name is derived from the id, so no data change is
+needed — the placeholder in the slot shows the exact name.
+
+| Slot              | Path                                 | Shown as                |
+| ----------------- | ------------------------------------ | ----------------------- |
+| Evidence card     | `evidence/<clue id>.png`             | 80×80, `EVIDENCE` + id  |
+| Decision row      | `decisions/<choice id>.png`          | 36–44px square          |
+| Investigation     | `interactions/<interaction id>.png`  | 24px square             |
+
+Ids come from `data/clues.ts` and `data/scenarios/*.ts`, for example
+`evidence/id-card.png`, `decisions/chapter-00-exit-desk.png` or
+`interactions/chapter-00-terminal`. Any card can also override its file
+with an `image` field (`"custom"` → `custom.png`, or a `/assets/...`
+path). Square art works best; images are cropped to fill the frame.
 
 ## Audio
 

@@ -6,8 +6,10 @@ import {
   getChoiceState,
   type RuleState,
 } from "@/engine/conditions";
+import { getChoiceArt } from "@/data/assets";
 import { describeCondition } from "@/lib/describe";
 import type { Choice, Scenario } from "@/types/game";
+import { ArtSlot } from "./ArtSlot";
 
 interface ChoiceListProps {
   scenario: Scenario;
@@ -83,6 +85,7 @@ function ChoiceRow({
   const hint = locked
     ? choice.conditions?.map(describeCondition).join(" · ")
     : undefined;
+  const art = getChoiceArt(choice);
 
   return (
     <button
@@ -100,6 +103,13 @@ function ChoiceRow({
       <span className="mt-0.5 font-mono text-[10px] tracking-[0.2em] text-[var(--ui-text-faint)]">
         {String(index + 1).padStart(2, "0")}
       </span>
+
+      <ArtSlot
+        src={art.src}
+        title={`Add public${art.src}`}
+        sizes="48px"
+        className="h-10 w-10 sm:h-12 sm:w-12"
+      />
 
       <span className="flex-1">
         <span
