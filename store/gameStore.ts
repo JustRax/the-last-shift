@@ -52,6 +52,8 @@ export interface GameState {
   lastLine: DialogueLine | null;
   activeJumpscare: string | null;
   endingId: string | null;
+  /** Ending reached by the last choice, waiting for its closing beat to play. */
+  pendingEndingId: string | null;
 
   startNewGame: () => void;
   enterScenario: (scenarioId: string) => void;
@@ -98,7 +100,24 @@ const initialProgress = {
   lastLine: null as DialogueLine | null,
   activeJumpscare: null as string | null,
   endingId: null as string | null,
+  pendingEndingId: null as string | null,
 };
+
+/** Unlock an ending and hand the player over to the ending screen. */
+function endingPatch(state: GameState, endingId: string): Partial<GameState> {
+  return {
+    endingId,
+    pendingEndingId: null,
+    dialogue: [],
+    dialogueIndex: 0,
+    endings: state.endings.includes(endingId)
+      ? state.endings
+      : [...state.endings, endingId],
+    achievements: state.achievements.includes(`ending:${endingId}`)
+      ? state.achievements
+      : [...state.achievements, `ending:${endingId}`],
+  };
+}
 
 function enterScenarioPatch(
   state: GameState,
@@ -126,6 +145,7 @@ function enterScenarioPatch(
     ),
     activeJumpscare: null,
     endingId: null,
+    pendingEndingId: null,
   };
 }
 
@@ -165,7 +185,11 @@ export const useGameStore = create<GameState>()(
 
       advanceDialogue: () =>
         set((state) => {
-          if (state.dialogue.length === 0) return {};
+          if (state.dialogue.length === 0) {
+            return state.pendingEndingId
+              ? endingPatch(state, state.pendingEndingId)
+              : {};
+          }
           if (state.dialogueIndex < state.dialogue.length - 1) {
             return { dialogueIndex: state.dialogueIndex + 1 };
           }
@@ -173,6 +197,9 @@ export const useGameStore = create<GameState>()(
             dialogue: [],
             dialogueIndex: 0,
             lastLine: state.dialogue[state.dialogueIndex] ?? null,
+            ...(state.pendingEndingId
+              ? endingPatch(state, state.pendingEndingId)
+              : {}),
           };
         }),
 
@@ -275,17 +302,22 @@ export const useGameStore = create<GameState>()(
             const ending = getEnding(choice.endingId);
             if (!ending) return choicePatch;
 
+            const closing = filterDialogue(
+              { ...state, ...choicePatch } as GameState,
+              ending.closing,
+            );
+
+            if (closing.length === 0) {
+              return { ...choicePatch, ...endingPatch(state, ending.id) };
+            }
+
+            /* Play the walk-out beat in the console first; the ending screen
+               opens when its last line is read. */
             return {
               ...choicePatch,
-              endingId: ending.id,
-              endings: state.endings.includes(ending.id)
-                ? state.endings
-                : [...state.endings, ending.id],
-              achievements: state.achievements.includes(
-                `ending:${ending.id}`,
-              )
-                ? state.achievements
-                : [...state.achievements, `ending:${ending.id}`],
+              dialogue: closing,
+              dialogueIndex: 0,
+              pendingEndingId: ending.id,
             };
           }
 
@@ -360,6 +392,7 @@ export const useGameStore = create<GameState>()(
         dialogueIndex: state.dialogueIndex,
         lastLine: state.lastLine,
         endingId: state.endingId,
+        pendingEndingId: state.pendingEndingId,
       }),
     },
   ),

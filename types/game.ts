@@ -137,6 +137,8 @@ export interface Ending {
   code: string;
   title: string;
   subtitle: string;
+  /** Short beat played in the game console before the ending screen. */
+  closing: DialogueLine[];
   paragraphs: string[];
   quote?: string;
 }
