@@ -48,6 +48,8 @@ export interface GameState {
   usedInteractions: string[];
   dialogue: DialogueLine[];
   dialogueIndex: number;
+  /** Last line the player finished reading, kept for the decision screen. */
+  lastLine: DialogueLine | null;
   activeJumpscare: string | null;
   endingId: string | null;
 
@@ -93,6 +95,7 @@ const initialProgress = {
   usedInteractions: [] as string[],
   dialogue: [] as DialogueLine[],
   dialogueIndex: 0,
+  lastLine: null as DialogueLine | null,
   activeJumpscare: null as string | null,
   endingId: null as string | null,
 };
@@ -112,6 +115,7 @@ function enterScenarioPatch(
     currentChapter: scenario.chapter,
     dialogue: scenario.dialogue,
     dialogueIndex: 0,
+    lastLine: null,
     horrorLevel: Math.max(
       state.horrorLevel,
       scenario.horrorLevel ?? 0,
@@ -162,7 +166,11 @@ export const useGameStore = create<GameState>()(
           if (state.dialogueIndex < state.dialogue.length - 1) {
             return { dialogueIndex: state.dialogueIndex + 1 };
           }
-          return { dialogue: [], dialogueIndex: 0 };
+          return {
+            dialogue: [],
+            dialogueIndex: 0,
+            lastLine: state.dialogue[state.dialogueIndex] ?? null,
+          };
         }),
 
       dismissJumpscare: () => set({ activeJumpscare: null }),
@@ -347,6 +355,7 @@ export const useGameStore = create<GameState>()(
         usedInteractions: state.usedInteractions,
         dialogue: state.dialogue,
         dialogueIndex: state.dialogueIndex,
+        lastLine: state.lastLine,
         endingId: state.endingId,
       }),
     },

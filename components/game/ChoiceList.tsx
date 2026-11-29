@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import {
   getChoiceState,
   type RuleState,
@@ -13,14 +15,38 @@ interface ChoiceListProps {
   onChoose: (choiceId: string) => void;
 }
 
+/**
+ * The decision list renders in the same place the dialogue's Continue button
+ * occupied, so a second, faster click/tap (or a double click) meant to keep
+ * advancing the dialogue would land on the first choice. Decisions only start
+ * accepting input once this short window has passed.
+ */
+const DECISION_ARM_DELAY_MS = 400;
+
 export function ChoiceList({
   scenario,
   state,
   onChoose,
 }: ChoiceListProps) {
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setArmed(true),
+      DECISION_ARM_DELAY_MS,
+    );
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const choices = scenario.choices
     .map((choice) => ({ choice, status: getChoiceState(state, choice) }))
     .filter((entry) => entry.status !== "hidden");
+
+  function handleChoose(choiceId: string) {
+    if (!armed) return;
+    onChoose(choiceId);
+  }
 
   return (
     <div className="mt-6">
@@ -35,7 +61,7 @@ export function ChoiceList({
             choice={choice}
             index={index}
             locked={status === "locked"}
-            onChoose={onChoose}
+            onChoose={handleChoose}
           />
         ))}
       </div>

@@ -11,7 +11,7 @@ import { getScenario } from "@/engine/scenarios";
 import { playSfx } from "@/lib/audio";
 import { useGameStore } from "@/store/gameStore";
 import { ChoiceList } from "./ChoiceList";
-import { DialoguePanel } from "./DialoguePanel";
+import { DialoguePanel, NarrationEcho } from "./DialoguePanel";
 import { EndingScreen } from "./EndingScreen";
 import { EvidencePanel } from "./EvidencePanel";
 import { GameHud } from "./GameHud";
@@ -169,6 +169,8 @@ export function GameScreen() {
               />
             ) : (
               <>
+                {state.lastLine && <NarrationEcho line={state.lastLine} />}
+
                 <InvestigationPanel
                   scenario={scenario}
                   state={state}

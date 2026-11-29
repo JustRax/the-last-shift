@@ -17,6 +17,29 @@ const variantClass: Record<string, string> = {
   corrupt: "text-[var(--ui-danger)]",
 };
 
+/**
+ * Shown once the dialogue is finished so the player can still read the last
+ * line while picking a decision.
+ */
+export function NarrationEcho({ line }: { line: DialogueLine }) {
+  return (
+    <div className="mb-5 border-l border-[var(--ui-border-strong)] pl-4">
+      <p className="font-mono text-[9px] uppercase tracking-[0.35em] text-[var(--ui-text-faint)]">
+        {line.speaker ?? "TRANSMISSION"}
+      </p>
+
+      <p
+        className={[
+          "mt-2 whitespace-pre-line font-mono text-xs leading-6 sm:text-sm sm:leading-7",
+          variantClass[line.variant ?? "narration"],
+        ].join(" ")}
+      >
+        {line.text}
+      </p>
+    </div>
+  );
+}
+
 interface DialoguePanelProps {
   line: DialogueLine;
   index: number;
