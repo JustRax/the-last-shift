@@ -62,7 +62,7 @@ export const endings: Ending[] = [
     closing: [
       {
         speaker: "NARRATION",
-        text: "You drag the RECALL archive onto every terminal on the floor and press send. The mouse takes forever to click.",
+        text: "You drag the RECALL archive onto every terminal on the floor and press send. Your hand takes forever to click.",
       },
       {
         speaker: "TERMINAL",
@@ -128,7 +128,7 @@ export const endings: Ending[] = [
       },
       {
         speaker: "NARRATION",
-        text: "There is one thing you want to keep. You reach for it, and the room goes first.",
+        text: "There is one thing you want to keep. You reach for it, and your hand closes on nothing.",
       },
     ],
     paragraphs: [
