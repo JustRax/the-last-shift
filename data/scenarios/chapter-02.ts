@@ -10,7 +10,7 @@ export const chapter02: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
-        text: "The person in the doorway is wearing the same uniform as you, one size too small. Their badge says #428.",
+        text: "The chat window closes itself. Someone is standing in the doorway now, in your uniform, one size too small. Their badge says #428.",
       },
       {
         speaker: "#428",
