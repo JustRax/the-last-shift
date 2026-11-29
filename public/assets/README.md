@@ -87,8 +87,11 @@ needed — the placeholder in the slot shows the exact name.
 | Slot              | Path                                 | Shown as                |
 | ----------------- | ------------------------------------ | ----------------------- |
 | Evidence card     | `evidence/<clue id>.png`             | 80×80, `EVIDENCE` + id  |
-| Decision row      | `decisions/<choice id>.png`          | 36–44px square          |
-| Investigation     | `interactions/<interaction id>.png`  | 24px square             |
+| Decision row      | `decisions/<choice id>.png`          | 62×42 / 80×48           |
+| Investigation     | `interactions/<interaction id>.png`  | 78×38                   |
+
+See [`ASSET-BRIEF.md`](../../ASSET-BRIEF.md) for the full list of every
+file the game expects, with art direction for each one.
 
 Ids come from `data/clues.ts` and `data/scenarios/*.ts`, for example
 `evidence/id-card.png`, `decisions/chapter-00-exit-desk.png` or
