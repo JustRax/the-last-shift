@@ -56,7 +56,7 @@ export function ChoiceList({
         DECISION
       </p>
 
-      <div className="mt-3 grid gap-2">
+      <div className="mt-3 grid max-h-[55vh] gap-2 overflow-y-auto pr-1 sm:max-h-none sm:overflow-visible sm:pr-0">
         {choices.map(({ choice, status }, index) => (
           <ChoiceRow
             key={choice.id}

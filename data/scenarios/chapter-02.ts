@@ -214,12 +214,7 @@ export const chapter02: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
-        text: "You lift the receiver. #428 stops breathing so they can hear it too.",
-        conditions: [{ type: "choice", choiceId: "caller-answer" }],
-      },
-      {
-        speaker: "NARRATION",
-        text: "There is no dial tone. The line has been open since the first call.",
+        text: "You lift the receiver. #428 stops breathing so they can hear it too. There is no dial tone — the line has been open since the first call.",
         conditions: [{ type: "choice", choiceId: "caller-answer" }],
       },
       {
@@ -384,8 +379,11 @@ export const chapter02: Scenario[] = [
         id: "memo-confront",
         text: "Call the Manager",
         conditions: [{ type: "clue", clueId: "manager-memo" }],
-        effects: { stats: { knowledge: 4, danger: 5 } },
-        nextScenario: "chapter-02-manager",
+        effects: {
+          stats: { knowledge: 4, danger: 5 },
+          flags: { confrontedManager: true },
+        },
+        nextScenario: "chapter-02-corridor",
       },
       {
         id: "memo-leave",
@@ -396,30 +394,74 @@ export const chapter02: Scenario[] = [
     ],
   },
   {
-    id: "chapter-02-manager",
+    id: "chapter-02-corridor",
     chapter: 2,
-    title: "The Manager",
-    time: "02:58 AM",
+    title: "The Red Door",
+    time: "03:11 AM",
     background: "corridor",
+    horrorLevel: 2,
     dialogue: [
       {
         speaker: "NARRATION",
         text: "You dial the extension printed on both memos. Someone picks up before it rings.",
-        conditions: [{ type: "choice", choiceId: "memo-confront" }],
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
       },
       {
         speaker: "NARRATION",
         text: "The break room's phone is already off the hook.",
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
       },
       {
         speaker: "MANAGER",
         text: "Employee #427. Your shift is not complete. Return to your workstation and remain there until 06:00.",
         variant: "manager",
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
       },
       {
         speaker: "MANAGER",
         text: "Any deviation will be recorded as a failure of the reconstruction.",
         variant: "manager",
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You leave the memos pinned where they are and walk out. Behind you, the break room light clicks off.",
+        conditions: [{ type: "choice", choiceId: "memo-leave" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You say yes. The word comes out easy, which frightens you more than the Manager did, and the corridor does not take you back to your desk.",
+        conditions: [{ type: "choice", choiceId: "manager-obey" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You say no. The line stays open a while, then the break room light goes out, and you step into the corridor to get away from the phone.",
+        conditions: [{ type: "choice", choiceId: "manager-refuse" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The corridor is longer than it was. At the far end, past the archive, there is a door you have not seen before.",
+      },
+      {
+        speaker: "NARRATION",
+        text: "It is painted a flat, wet red. The paint is still drying at the edges.",
+      },
+      {
+        speaker: "#428",
+        text: "That door isn't on any floor plan. I've checked. I've checked a lot.",
+        variant: "428",
       },
     ],
     interactions: [
@@ -428,6 +470,10 @@ export const chapter02: Scenario[] = [
         label: "Ask about the memos",
         description: "Both cannot be true.",
         usedLabel: "Asked",
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
         result: [
           {
             type: "dialogue",
@@ -447,76 +493,6 @@ export const chapter02: Scenario[] = [
           { type: "horror", level: 2 },
         ],
       },
-    ],
-    choices: [
-      {
-        id: "manager-obey",
-        text: "Agree and return to your desk",
-        effects: {
-          stats: { trust: 10, danger: -5, sanity: -3 },
-          flags: { trustedManager: true },
-        },
-        nextScenario: "chapter-02-corridor",
-      },
-      {
-        id: "manager-refuse",
-        text: "Refuse",
-        effects: {
-          stats: { knowledge: 6, danger: 10, trust: -5 },
-          flags: { trustedManager: false },
-        },
-        nextScenario: "chapter-02-corridor",
-      },
-    ],
-  },
-  {
-    id: "chapter-02-corridor",
-    chapter: 2,
-    title: "The Red Door",
-    time: "03:11 AM",
-    background: "corridor",
-    horrorLevel: 2,
-    dialogue: [
-      {
-        speaker: "NARRATION",
-        text: "You leave the memos pinned where they are and walk out. Behind you, the break room light clicks off.",
-        conditions: [{ type: "choice", choiceId: "memo-leave" }],
-      },
-      {
-        speaker: "NARRATION",
-        text: "You say yes. The word comes out easy, which frightens you more than the Manager did.",
-        conditions: [{ type: "choice", choiceId: "manager-obey" }],
-      },
-      {
-        speaker: "NARRATION",
-        text: "You walk back toward your desk. The corridor does not take you there.",
-        conditions: [{ type: "choice", choiceId: "manager-obey" }],
-      },
-      {
-        speaker: "NARRATION",
-        text: "You say no. The line stays open for a while. Then the break room light goes out.",
-        conditions: [{ type: "choice", choiceId: "manager-refuse" }],
-      },
-      {
-        speaker: "NARRATION",
-        text: "You step into the corridor to get away from the phone.",
-        conditions: [{ type: "choice", choiceId: "manager-refuse" }],
-      },
-      {
-        speaker: "NARRATION",
-        text: "The corridor is longer than it was. At the far end, past the archive, there is a door you have not seen before.",
-      },
-      {
-        speaker: "NARRATION",
-        text: "It is painted a flat, wet red. The paint is still drying at the edges.",
-      },
-      {
-        speaker: "#428",
-        text: "That door isn't on any floor plan. I've checked. I've checked a lot.",
-        variant: "428",
-      },
-    ],
-    interactions: [
       {
         id: "corridor-key-rack",
         label: "The key rack",
@@ -566,6 +542,34 @@ export const chapter02: Scenario[] = [
       },
     ],
     choices: [
+      {
+        id: "manager-obey",
+        text: "Agree and return to your desk",
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
+        hideWhenLocked: true,
+        effects: {
+          stats: { trust: 10, danger: -5, sanity: -3 },
+          flags: { trustedManager: true, managerResolved: true },
+        },
+        nextScenario: "chapter-02-corridor",
+      },
+      {
+        id: "manager-refuse",
+        text: "Refuse",
+        conditions: [
+          { type: "flag", key: "confrontedManager" },
+          { type: "not", conditions: [{ type: "flag", key: "managerResolved" }] },
+        ],
+        hideWhenLocked: true,
+        effects: {
+          stats: { knowledge: 6, danger: 10, trust: -5 },
+          flags: { trustedManager: false, managerResolved: true },
+        },
+        nextScenario: "chapter-02-corridor",
+      },
       {
         id: "corridor-open-red",
         text: "Unlock the red door",
