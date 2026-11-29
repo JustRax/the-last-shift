@@ -11,6 +11,21 @@ export const chapter03: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You leave the red door locked and keep walking. The corridor narrows, then opens into the archive without a door in between.",
+        conditions: [{ type: "choice", choiceId: "corridor-archive" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You step back through the red door and pull it shut behind you, which should not be possible, because there is no handle on this side.",
+        conditions: [{ type: "choice", choiceId: "reddoor-back" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The corridor outside is not a corridor anymore.",
+        conditions: [{ type: "choice", choiceId: "reddoor-back" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The archive room is cold, dry, and far too large for the floor it sits on. Shelves recede past where the wall should be.",
       },
       {
@@ -198,6 +213,16 @@ export const chapter03: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You pull the RECALL folders off the shelf. The shelf swings in where the wall should be.",
+        conditions: [{ type: "choice", choiceId: "archive-search-recall" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Behind it, the archive keeps going.",
+        conditions: [{ type: "choice", choiceId: "archive-search-recall" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The archive terminal is not a terminal. It is an observation station, and it has been watching this room for a long time.",
       },
       {
@@ -285,6 +310,26 @@ export const chapter03: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You take the notebook and leave the archive without looking back at the shelves.",
+        conditions: [{ type: "choice", choiceId: "archive-take-log" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You leave everything where it is and get out of the archive. The door closes softer than it should.",
+        conditions: [{ type: "choice", choiceId: "archive-leave" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The files copy. The station doesn't try to stop you, which means it has already decided you won't get far with them.",
+        conditions: [{ type: "choice", choiceId: "recall-download" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You step away from the observation station. The progress bar stays at 99%, watching you leave.",
+        conditions: [{ type: "choice", choiceId: "recall-back" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The corridor lights go out one by one, from the far end toward you, like someone walking a hand along a switch.",
       },
       {
@@ -300,6 +345,34 @@ export const chapter03: Scenario[] = [
         speaker: "OBSERVER",
         text: "you have been here four hundred and twenty-seven times",
         variant: "observer",
+      },
+      {
+        speaker: "OBSERVER",
+        text: "you brought a piece of yourself with you. it is not supposed to be loose",
+        variant: "observer",
+        conditions: [
+          {
+            type: "any",
+            conditions: [
+              { type: "choice", choiceId: "428-trust" },
+              { type: "choice", choiceId: "call-ask-428" },
+            ],
+          },
+        ],
+      },
+      {
+        speaker: "OBSERVER",
+        text: "the one behind you is afraid of you. that is how i started",
+        variant: "observer",
+        conditions: [
+          {
+            type: "any",
+            conditions: [
+              { type: "choice", choiceId: "428-accuse" },
+              { type: "choice", choiceId: "428-leave" },
+            ],
+          },
+        ],
       },
     ],
     interactions: [

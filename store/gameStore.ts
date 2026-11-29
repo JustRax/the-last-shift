@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 import { getEnding } from "@/data/endings";
 import { START_SCENARIO_ID } from "@/data/scenarios";
 import { getScenario } from "@/engine/scenarios";
-import { meetsConditions } from "@/engine/conditions";
+import { filterDialogue, meetsConditions } from "@/engine/conditions";
 import { resolveEffects } from "@/engine/effects";
 import type {
   DialogueLine,
@@ -108,12 +108,15 @@ function enterScenarioPatch(
   if (!scenario) return {};
 
   const effects = resolveEffects(state, scenario.onEnter);
+  /* Entry effects (flags, clues, horror) can gate the opening lines, so the
+     scene is filtered against the state the player actually enters with. */
+  const enteredState: GameState = { ...state, ...effects };
 
   return {
     ...effects,
     currentScenarioId: scenario.id,
     currentChapter: scenario.chapter,
-    dialogue: scenario.dialogue,
+    dialogue: filterDialogue(enteredState, scenario.dialogue),
     dialogueIndex: 0,
     lastLine: null,
     horrorLevel: Math.max(

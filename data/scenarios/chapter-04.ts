@@ -11,6 +11,36 @@ export const chapter04: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You climb past the fourth landing. The stairs end at a door marked 4, and the door opens onto an elevator lobby.",
+        conditions: [{ type: "choice", choiceId: "reddoor-climb" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The elevator is waiting with its doors already open.",
+        conditions: [{ type: "choice", choiceId: "reddoor-climb" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You follow the Observer into the stairwell and up. They do not use the stairs. They are simply on the next landing each time you look up.",
+        conditions: [{ type: "choice", choiceId: "observer-follow" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Then a door, and an elevator lobby, and an elevator with its doors open.",
+        conditions: [{ type: "choice", choiceId: "observer-follow" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You run. The stairs fold under you the way stairs do in dreams and put you down in an elevator lobby.",
+        conditions: [{ type: "choice", choiceId: "observer-run" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The elevator is open. You do not remember pressing the button.",
+        conditions: [{ type: "choice", choiceId: "observer-run" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The fourth floor is not on the elevator panel, but the elevator opens onto it anyway.",
       },
       {
@@ -90,6 +120,16 @@ export const chapter04: Scenario[] = [
     background: "server-room",
     horrorLevel: 4,
     dialogue: [
+      {
+        speaker: "NARRATION",
+        text: "You find the door by following the cold.",
+        conditions: [{ type: "choice", choiceId: "restricted-server" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "It is the only door on this floor with a lock that is warm.",
+        conditions: [{ type: "choice", choiceId: "restricted-server" }],
+      },
       {
         speaker: "NARRATION",
         text: "The server room is kept at the temperature of a walk-in freezer. Your breath hangs in front of the racks.",
@@ -177,6 +217,11 @@ export const chapter04: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You follow the sound of breathing between the stacked desks.",
+        conditions: [{ type: "choice", choiceId: "restricted-428" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "#428 is sitting on the floor between two stacked desks, holding their left hand like it hurts.",
       },
       {
@@ -247,6 +292,11 @@ export const chapter04: Scenario[] = [
     background: "restricted-floor",
     horrorLevel: 4,
     dialogue: [
+      {
+        speaker: "NARRATION",
+        text: "You ask what they actually are. #428 takes a long time to decide to answer.",
+        conditions: [{ type: "choice", choiceId: "428-ask" }],
+      },
       {
         speaker: "#428",
         text: "I'm the version that almost worked. They built me from the parts of you that kept trying to leave.",

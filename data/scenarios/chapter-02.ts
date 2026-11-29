@@ -19,6 +19,23 @@ export const chapter02: Scenario[] = [
       },
       {
         speaker: "#428",
+        text: "You asked who I am. I've been asking that about myself all night.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "checkpoint-reply" }],
+      },
+      {
+        speaker: "#428",
+        text: "You didn't answer me. That's not the same as not hearing me. I'll take it.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "checkpoint-wait" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "They stay in the doorway as if the room has to invite them in.",
+        conditions: [{ type: "choice", choiceId: "checkpoint-wait" }],
+      },
+      {
+        speaker: "#428",
         text: "I've been here longer than the building admits. Ask me something. I'll tell you the truth, or something close to it.",
         variant: "428",
       },
@@ -103,6 +120,39 @@ export const chapter02: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "#428 stays close to the desk, closer than a stranger would.",
+        conditions: [{ type: "choice", choiceId: "428-trust" }],
+      },
+      {
+        speaker: "#428",
+        text: "If that's the voice from before, don't let it hear me.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "428-trust" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 answers your question by not answering it, which is an answer.",
+        conditions: [{ type: "choice", choiceId: "428-question" }],
+      },
+      {
+        speaker: "#428",
+        text: "The system calls it back because that's the word it uses for loading a save.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "428-question" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 steps back into the doorway and stays there, hands where you can see them.",
+        conditions: [{ type: "choice", choiceId: "428-accuse" }],
+      },
+      {
+        speaker: "#428",
+        text: "Fine. I'll stand here. But when that phone rings, you'll want someone in the room.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "428-accuse" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The phone rings again. #428 looks at it the way people look at a fire alarm.",
       },
       {
@@ -163,6 +213,16 @@ export const chapter02: Scenario[] = [
     horrorLevel: 2,
     dialogue: [
       {
+        speaker: "NARRATION",
+        text: "You lift the receiver. #428 stops breathing so they can hear it too.",
+        conditions: [{ type: "choice", choiceId: "caller-answer" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "There is no dial tone. The line has been open since the first call.",
+        conditions: [{ type: "choice", choiceId: "caller-answer" }],
+      },
+      {
         speaker: "CALLER",
         text: "You're still there. That means you haven't listened.",
         variant: "caller",
@@ -213,6 +273,49 @@ export const chapter02: Scenario[] = [
     time: "02:42 AM",
     background: "corridor",
     dialogue: [
+      {
+        speaker: "NARRATION",
+        text: "You pull the cord out of the wall. It rings twice more anyway, from a phone that is no longer connected.",
+        conditions: [{ type: "choice", choiceId: "caller-ignore" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 is gone when you turn around. The break room door is open at the end of the corridor, warm light spilling out.",
+        conditions: [{ type: "choice", choiceId: "caller-ignore" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 walks you to the break room without being asked, and stops at the door.",
+        conditions: [{ type: "choice", choiceId: "call-believe" }],
+      },
+      {
+        speaker: "#428",
+        text: "I'm not going in. The warm rooms are theirs.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "call-believe" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 follows you to the break room and waits until the door clicks shut.",
+        conditions: [{ type: "choice", choiceId: "call-doubt" }],
+      },
+      {
+        speaker: "#428",
+        text: "You told it you'd heard enough. It doesn't hear that. It only hears whether you're still on the line.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "call-doubt" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 tells you what they heard through the receiver: their own voice, reading the warning back to you.",
+        conditions: [{ type: "choice", choiceId: "call-ask-428" }],
+      },
+      {
+        speaker: "#428",
+        text: "Either it's using me to talk to you, or I'm using it. I can't tell which way it goes.",
+        variant: "428",
+        conditions: [{ type: "choice", choiceId: "call-ask-428" }],
+      },
       {
         speaker: "NARRATION",
         text: "The break room is the only place on the floor with warm light. Two memos are pinned to the bulletin board, overlapping.",
@@ -301,7 +404,12 @@ export const chapter02: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
-        text: "The desk phone in the break room rings before you touch it.",
+        text: "You dial the extension printed on both memos. Someone picks up before it rings.",
+        conditions: [{ type: "choice", choiceId: "memo-confront" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The break room's phone is already off the hook.",
       },
       {
         speaker: "MANAGER",
@@ -369,6 +477,31 @@ export const chapter02: Scenario[] = [
     background: "corridor",
     horrorLevel: 2,
     dialogue: [
+      {
+        speaker: "NARRATION",
+        text: "You leave the memos pinned where they are and walk out. Behind you, the break room light clicks off.",
+        conditions: [{ type: "choice", choiceId: "memo-leave" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You say yes. The word comes out easy, which frightens you more than the Manager did.",
+        conditions: [{ type: "choice", choiceId: "manager-obey" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You walk back toward your desk. The corridor does not take you there.",
+        conditions: [{ type: "choice", choiceId: "manager-obey" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You say no. The line stays open for a while. Then the break room light goes out.",
+        conditions: [{ type: "choice", choiceId: "manager-refuse" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You step into the corridor to get away from the phone.",
+        conditions: [{ type: "choice", choiceId: "manager-refuse" }],
+      },
       {
         speaker: "NARRATION",
         text: "The corridor is longer than it was. At the far end, past the archive, there is a door you have not seen before.",

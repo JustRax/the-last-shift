@@ -10,7 +10,25 @@ export const chapter01: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
-        text: "Midnight passes without a sound. Then the desk phone rings.",
+        text: "The screen went dark the moment you asked. You sit with the question in a room that has stopped pretending to be empty.",
+        conditions: [{ type: "choice", choiceId: "terminal-ask-who" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You say nothing to the terminal, and it waits with you. The clock gives you midnight without ceremony.",
+        conditions: [{ type: "choice", choiceId: "terminal-wait" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Midnight passes without a sound.",
+        conditions: [
+          { type: "not", conditions: [{ type: "choice", choiceId: "terminal-ask-who" }] },
+          { type: "not", conditions: [{ type: "choice", choiceId: "terminal-wait" }] },
+        ],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Then the desk phone rings.",
       },
       {
         speaker: "NARRATION",
@@ -154,6 +172,46 @@ export const chapter01: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "The phone rings itself out. On the third ring it stops in the middle of a ring, as if a hand closed over the receiver.",
+        conditions: [{ type: "choice", choiceId: "phone-ignore" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The note said not to answer on the third ring. You didn't. Nothing thanks you for it.",
+        conditions: [{ type: "choice", choiceId: "phone-ignore" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You put the receiver down while the Caller is still mid-sentence. The phone rings once more, short and offended, then gives up.",
+        conditions: [{ type: "choice", choiceId: "call-hang-up" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You are alone with the sound of your own breathing and a receiver that is far too warm.",
+        conditions: [{ type: "choice", choiceId: "call-hang-up" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "\"How do you know my number.\" You ask it twice. The second time the line is already dead.",
+        conditions: [{ type: "choice", choiceId: "call-question" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You are left holding a hot receiver and a question with no shape to it.",
+        conditions: [{ type: "choice", choiceId: "call-question" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You do what the Caller told you. You say no, to nothing in particular, and mean it.",
+        conditions: [{ type: "choice", choiceId: "call-trust" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The voice stays on the line, breathing, waiting for you to hang up first. You do.",
+        conditions: [{ type: "choice", choiceId: "call-trust" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The terminal wakes on its own and begins to print. The printer under the desk has no paper in it.",
       },
       { speaker: "TERMINAL", text: "PREVIOUS SHIFT RECORDS", variant: "system" },
@@ -233,6 +291,26 @@ export const chapter01: Scenario[] = [
     time: "01:02 AM",
     background: "main-office",
     dialogue: [
+      {
+        speaker: "NARRATION",
+        text: "You fold the printout once and put it in your pocket. It is warm, and it stays warm.",
+        conditions: [{ type: "choice", choiceId: "records-keep" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You look up from the desk for something else to look at.",
+        conditions: [{ type: "choice", choiceId: "records-keep" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You close the terminal. The printer runs on for two more pages, then stops by itself, satisfied.",
+        conditions: [{ type: "choice", choiceId: "records-stop" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You look anywhere that is not the screen.",
+        conditions: [{ type: "choice", choiceId: "records-stop" }],
+      },
       {
         speaker: "NARRATION",
         text: "There is a framed photograph on the shelf you are certain was not there a minute ago.",
@@ -321,6 +399,21 @@ export const chapter01: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You set the frame face down and keep your hand on it a second longer than you meant to.",
+        conditions: [{ type: "choice", choiceId: "photo-put-down" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Eight people in the reflection. Seven in the photograph. You count again. Eight.",
+        conditions: [{ type: "choice", choiceId: "photo-ask-who" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The extra one is not standing with the group. They are standing where you are standing.",
+        conditions: [{ type: "choice", choiceId: "photo-ask-who" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "You turn back to the desk. The photograph is face up again.",
       },
       {
@@ -383,6 +476,21 @@ export const chapter01: Scenario[] = [
     time: "01:47 AM",
     background: "main-office",
     dialogue: [
+      {
+        speaker: "NARRATION",
+        text: "You turn around fast enough to catch something leaving.",
+        conditions: [{ type: "choice", choiceId: "horror-turn" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You do not turn around. You count your breaths until the feeling of being watched gets bored and goes.",
+        conditions: [{ type: "choice", choiceId: "horror-dont-turn" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Eventually you have to know.",
+        conditions: [{ type: "choice", choiceId: "horror-dont-turn" }],
+      },
       {
         speaker: "NARRATION",
         text: "Nothing is behind you. The photograph is a photograph again. Your hands will not stop shaking.",

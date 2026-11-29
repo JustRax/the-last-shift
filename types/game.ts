@@ -43,6 +43,12 @@ export interface DialogueLine {
   text: string;
   variant?: DialogueVariant;
   /**
+   * When set, the line only plays if the save matches. Used for openings
+   * that answer the choice that led into the scene; skipped lines are
+   * dropped before the scene starts, so the counter stays correct.
+   */
+  conditions?: Condition[];
+  /**
    * Portrait file name (`"observer"`) or path (`"/assets/portraits/x.png"`).
    * Defaults to the portrait mapped from `variant` / `speaker`.
    */

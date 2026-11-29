@@ -203,6 +203,21 @@ export const chapter00: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You come back to the desk with the message still in your head. WELCOME BACK. As if you had ever been gone.",
+        conditions: [{ type: "choice", choiceId: "wake-read-terminal" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "Nothing in the room has moved. That is somehow worse than if something had.",
+        conditions: [{ type: "choice", choiceId: "wake-read-terminal" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "The corridor gave you a locked door, a clock running backwards, and no way out. You come back because there is nowhere else to go.",
+        conditions: [{ type: "choice", choiceId: "exit-return-to-desk" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "The terminal is the only bright thing in the room. You sit down in front of it because standing feels wrong.",
       },
       {

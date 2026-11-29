@@ -94,6 +94,19 @@ export function getChoiceState(
   return choice.hideWhenLocked ? "hidden" : "locked";
 }
 
+/**
+ * Drop dialogue lines whose conditions do not match the current save.
+ * A scene's opening can then answer the choice that led into it without
+ * duplicating the whole scene per branch.
+ */
+export function filterDialogue<T extends { conditions?: Condition[] }>(
+  state: RuleState,
+  lines: T[],
+): T[] {
+  if (!lines.some((line) => line.conditions?.length)) return lines;
+  return lines.filter((line) => meetsConditions(state, line.conditions));
+}
+
 export function getAvailableInteractions(
   state: RuleState & { usedInteractions: string[] },
   scenario: Scenario,

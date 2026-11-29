@@ -11,12 +11,72 @@ export const chapter05: Scenario[] = [
     dialogue: [
       {
         speaker: "NARRATION",
+        text: "You take the key. The server room door closes behind you, and the next door is your office.",
+        conditions: [{ type: "choice", choiceId: "server-take-key" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You leave the core running and walk out. The corridor takes one turn and puts you back at your own desk.",
+        conditions: [{ type: "choice", choiceId: "server-leave" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "#428 follows you the whole way back, close enough that you can hear them breathing.",
+        conditions: [
+          {
+            type: "any",
+            conditions: [
+              { type: "choice", choiceId: "428-save" },
+              { type: "choice", choiceId: "428-truth-save" },
+            ],
+          },
+        ],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You leave #428 sitting between the desks. They do not call after you. The corridor is very quiet without them.",
+        conditions: [{ type: "choice", choiceId: "428-leave" }],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You say nothing. #428 nods like they expected that, and stays where they are.",
+        conditions: [{ type: "choice", choiceId: "428-truth-silence" }],
+      },
+      {
+        speaker: "NARRATION",
         text: "You are back at your desk. You do not remember walking back. The terminal is waiting with the patience of a machine that has done this before.",
       },
       {
         speaker: "TERMINAL",
         text: "SHIFT COMPLETION IN 00:22:00. PLEASE REMAIN SEATED.",
         variant: "system",
+      },
+      {
+        speaker: "#428",
+        text: "I'm still here. If you're leaving, I want to be holding the door.",
+        variant: "428",
+        conditions: [
+          {
+            type: "any",
+            conditions: [
+              { type: "choice", choiceId: "428-save" },
+              { type: "choice", choiceId: "428-truth-save" },
+            ],
+          },
+        ],
+      },
+      {
+        speaker: "NARRATION",
+        text: "You do not turn around. You are afraid of how much you want to.",
+        conditions: [
+          {
+            type: "any",
+            conditions: [
+              { type: "choice", choiceId: "428-save" },
+              { type: "choice", choiceId: "428-truth-save" },
+            ],
+          },
+        ],
       },
       {
         speaker: "NARRATION",
