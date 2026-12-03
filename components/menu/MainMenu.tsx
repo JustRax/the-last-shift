@@ -48,7 +48,6 @@ export function MainMenu() {
 
   const [showNewGameConfirm, setShowNewGameConfirm] = useState(false);
   const [suggestion, setSuggestion] = useState("");
-  const [suggestionCopied, setSuggestionCopied] = useState(false);
   const [time, setTime] = useState("11:47 PM");
   const hydrated = useHydrated();
   const year = hydrated ? new Date().getFullYear() : null;
@@ -80,8 +79,7 @@ export function MainMenu() {
 
   /**
    * A `mailto:` link does nothing on machines without a registered mail app,
-   * which left the feedback button dead. Compose in Gmail's web client instead
-   * and keep `mailto:` only as the fallback link.
+   * so the message is handed to Gmail's web composer instead.
    */
   function handleSuggestionSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,16 +98,6 @@ export function MainMenu() {
     const opened = window.open(composeUrl, "_blank", "noopener,noreferrer");
     if (!opened) {
       window.location.href = composeUrl;
-    }
-  }
-
-  async function copySuggestionEmail() {
-    try {
-      await navigator.clipboard.writeText(SUGGESTION_EMAIL);
-      setSuggestionCopied(true);
-      window.setTimeout(() => setSuggestionCopied(false), 2000);
-    } catch {
-      setSuggestionCopied(false);
     }
   }
 
@@ -786,25 +774,7 @@ export function MainMenu() {
             </form>
 
             <p className="mt-4 text-center font-mono text-[10px] uppercase leading-6 tracking-[0.25em] text-[var(--ui-text-faint)]">
-              Opens a pre-filled Gmail draft. Or write to{" "}
-              <span className="select-all normal-case tracking-normal text-[var(--ui-text-subtle)]">
-                {SUGGESTION_EMAIL}
-              </span>{" "}
-              <button
-                type="button"
-                onClick={copySuggestionEmail}
-                className="cursor-pointer underline decoration-dotted underline-offset-4 hover:text-[var(--ui-text)]"
-              >
-                {suggestionCopied ? "copied" : "copy"}
-              </button>
-              {" "}
-              or use{" "}
-              <a
-                href={`mailto:${SUGGESTION_EMAIL}?subject=${encodeURIComponent(SUGGESTION_SUBJECT)}`}
-                className="underline decoration-dotted underline-offset-4 hover:text-[var(--ui-text)]"
-              >
-                your mail app
-              </a>
+              Opens a pre-filled Gmail draft.
             </p>
           </motion.div>
         </div>
