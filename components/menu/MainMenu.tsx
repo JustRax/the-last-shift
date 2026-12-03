@@ -677,7 +677,7 @@ export function MainMenu() {
             </p>
 
             <a
-              href="mailto:YOUR_GMAIL_HERE"
+              href="mailto:marjoguiba029@gmail.com?subject=The%20Last%20Shift%20%E2%80%94%20Suggestion"
               className="
                 mt-8
                 flex
