@@ -706,6 +706,13 @@ export function MainMenu() {
             >
               &gt; Send a Suggestion
             </a>
+
+            <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--ui-text-faint)]">
+              Or write to{" "}
+              <span className="select-all normal-case tracking-normal text-[var(--ui-text-subtle)]">
+                marjoguiba029@gmail.com
+              </span>
+            </p>
           </motion.div>
         </div>
       </section>
