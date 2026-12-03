@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -8,6 +8,9 @@ import { useHydrated } from "@/hooks/useHydrated";
 import { useGameStore } from "@/store/gameStore";
 import { MenuButton } from "../MenuButton";
 import { Terminal } from "./Terminal";
+
+const SUGGESTION_EMAIL = "marjoguiba029@gmail.com";
+const SUGGESTION_SUBJECT = "The Last Shift — Suggestion";
 
 const mechanics = [
   {
@@ -44,6 +47,8 @@ export function MainMenu() {
   const startNewGame = useGameStore((state) => state.startNewGame);
 
   const [showNewGameConfirm, setShowNewGameConfirm] = useState(false);
+  const [suggestion, setSuggestion] = useState("");
+  const [suggestionCopied, setSuggestionCopied] = useState(false);
   const [time, setTime] = useState("11:47 PM");
   const hydrated = useHydrated();
   const year = hydrated ? new Date().getFullYear() : null;
@@ -71,6 +76,41 @@ export function MainMenu() {
     startNewGame();
     setShowNewGameConfirm(false);
     router.push("/game");
+  }
+
+  /**
+   * A `mailto:` link does nothing on machines without a registered mail app,
+   * which left the feedback button dead. Compose in Gmail's web client instead
+   * and keep `mailto:` only as the fallback link.
+   */
+  function handleSuggestionSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const message = suggestion.trim();
+    if (!message) {
+      return;
+    }
+
+    const composeUrl =
+      "https://mail.google.com/mail/?view=cm&fs=1&tf=1" +
+      `&to=${encodeURIComponent(SUGGESTION_EMAIL)}` +
+      `&su=${encodeURIComponent(SUGGESTION_SUBJECT)}` +
+      `&body=${encodeURIComponent(message)}`;
+
+    const opened = window.open(composeUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = composeUrl;
+    }
+  }
+
+  async function copySuggestionEmail() {
+    try {
+      await navigator.clipboard.writeText(SUGGESTION_EMAIL);
+      setSuggestionCopied(true);
+      window.setTimeout(() => setSuggestionCopied(false), 2000);
+    } catch {
+      setSuggestionCopied(false);
+    }
   }
 
   const revealTransition = {
@@ -676,42 +716,95 @@ export function MainMenu() {
               Send it through the project Gmail.
             </p>
 
-            <a
-              href="mailto:marjoguiba029@gmail.com?subject=The%20Last%20Shift%20%E2%80%94%20Suggestion"
-              className="
-                mt-8
-                flex
-                min-h-12
-                items-center
-                justify-center
-                border
-                border-[var(--ui-border)]
-                bg-[var(--ui-surface)]
-                px-6
-                py-4
-                font-mono
-                text-xs
-                uppercase
-                tracking-[0.25em]
-                text-[var(--ui-text-muted)]
-                transition-all
-                duration-200
-                hover:border-[var(--ui-border-strong)]
-                hover:bg-[var(--ui-panel-hover)]
-                hover:text-[var(--ui-text)]
-                focus:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-[var(--ui-border-strong)]
-              "
-            >
-              &gt; Send a Suggestion
-            </a>
+            <form onSubmit={handleSuggestionSubmit} className="mt-8">
+              <label
+                htmlFor="suggestion-message"
+                className="font-mono text-[9px] uppercase tracking-[0.3em] text-[var(--ui-text-faint)]"
+              >
+                Your message
+              </label>
 
-            <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--ui-text-faint)]">
-              Or write to{" "}
+              <textarea
+                id="suggestion-message"
+                value={suggestion}
+                onChange={(event) => setSuggestion(event.target.value)}
+                rows={4}
+                required
+                placeholder="Describe the idea, the bug, or what you want to see next."
+                className="
+                  mt-3
+                  w-full
+                  resize-y
+                  border
+                  border-[var(--ui-border)]
+                  bg-[var(--ui-surface)]
+                  px-4
+                  py-3
+                  font-mono
+                  text-xs
+                  leading-6
+                  text-[var(--ui-text)]
+                  placeholder:text-[var(--ui-text-faint)]
+                  focus:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[var(--ui-border-strong)]
+                "
+              />
+
+              <button
+                type="submit"
+                className="
+                  mt-4
+                  flex
+                  min-h-12
+                  w-full
+                  cursor-pointer
+                  items-center
+                  justify-center
+                  border
+                  border-[var(--ui-border)]
+                  bg-[var(--ui-surface)]
+                  px-6
+                  py-4
+                  font-mono
+                  text-xs
+                  uppercase
+                  tracking-[0.25em]
+                  text-[var(--ui-text-muted)]
+                  transition-all
+                  duration-200
+                  hover:border-[var(--ui-border-strong)]
+                  hover:bg-[var(--ui-panel-hover)]
+                  hover:text-[var(--ui-text)]
+                  focus:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[var(--ui-border-strong)]
+                "
+              >
+                &gt; Send a Suggestion
+              </button>
+            </form>
+
+            <p className="mt-4 text-center font-mono text-[10px] uppercase leading-6 tracking-[0.25em] text-[var(--ui-text-faint)]">
+              Opens a pre-filled Gmail draft. Or write to{" "}
               <span className="select-all normal-case tracking-normal text-[var(--ui-text-subtle)]">
-                marjoguiba029@gmail.com
-              </span>
+                {SUGGESTION_EMAIL}
+              </span>{" "}
+              <button
+                type="button"
+                onClick={copySuggestionEmail}
+                className="cursor-pointer underline decoration-dotted underline-offset-4 hover:text-[var(--ui-text)]"
+              >
+                {suggestionCopied ? "copied" : "copy"}
+              </button>
+              {" "}
+              or use{" "}
+              <a
+                href={`mailto:${SUGGESTION_EMAIL}?subject=${encodeURIComponent(SUGGESTION_SUBJECT)}`}
+                className="underline decoration-dotted underline-offset-4 hover:text-[var(--ui-text)]"
+              >
+                your mail app
+              </a>
             </p>
           </motion.div>
         </div>
